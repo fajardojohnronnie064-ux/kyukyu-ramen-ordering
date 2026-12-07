@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KyuKyu Ramen | Advance Pickup Order</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>KyuKyu Ramen Pickup Request</h1>
+      <p>Order ahead for store pickup. Online requests allow 1 to 10 bowls per order for today or a future date.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Order Details</h2>
+
+      <form id="ramenForm" novalidate>
+        <div class="field">
+          <label for="customerName">Customer Name</label>
+          <input type="text" id="customerName" name="customerName" placeholder="e.g., John Ronnie Fajardo" required>
+        </div>
+
+        <div class="field">
+          <label for="contactNumber">Contact Number</label>
+          <input type="tel" id="contactNumber" name="contactNumber" placeholder="e.g., 0917-555-0199" required>
+        </div>
+
+        <div class="field">
+          <label for="ramenFlavor">Ramen Flavor</label>
+          <select id="ramenFlavor" name="ramenFlavor" required>
+            <option value="">Select a ramen flavor</option>
+            <option value="Tonkotsu Ramen" data-price="299">Tonkotsu Ramen (₱299)</option>
+            <option value="Shoyu Ramen" data-price="139">Shoyu Ramen (₱139)</option>
+            <option value="Spicy Tantanmen" data-price="129">Spicy Tantanmen (₱129)</option>
+            <option value="Miso Ramen" data-price="529">Miso Ramen (₱529)</option>
+          </select>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="bowlCount">Number of Bowls (Max 10)</label>
+            <input type="number" id="bowlCount" name="bowlCount" min="1" max="10" value="1" required>
+          </div>
+
+          <div class="field">
+            <label for="pickupDate">Pickup Date</label>
+            <input type="date" id="pickupDate" name="pickupDate" required>
+          </div>
+        </div>
+
+        <fieldset class="field radio-fieldset">
+          <legend>Spice Level</legend>
+          <label class="radio-option" for="spiceMild">
+            <input type="radio" id="spiceMild" name="spiceLevel" value="Mild" checked>
+            Mild
+          </label>
+          <label class="radio-option" for="spiceMedium">
+            <input type="radio" id="spiceMedium" name="spiceLevel" value="Medium">
+            Medium
+          </label>
+          <label class="radio-option" for="spiceHot">
+            <input type="radio" id="spiceHot" name="spiceLevel" value="Extra Spicy">
+            Extra Spicy
+          </label>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Request Pickup Order</button>
+      </form>
+    </section>
+
+    <section id="resultArea" class="result-box hidden" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>KyuKyu Ramen Pickup Counter &bull; Pay upon pickup at the counter</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
